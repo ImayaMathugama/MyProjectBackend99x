@@ -6,10 +6,10 @@ namespace MyBackendApi.Models;
 public class User
 {
     public int Id { get; set; }
-    public string Username { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string ?Password { get; set; } 
-    public string PasswordHash { get; set; } = string.Empty;
+    public string Username { get; set; } = "";
+    public string Email { get; set; } = "";
+  
+    public string PasswordHash { get; set; } = "";
     public string Role { get; set; } = "user";
 }
 
@@ -20,15 +20,15 @@ public static class DataSeeder
         if (!context.Users.Any())
         {
             var passwordHasher = new PasswordHasher<User>();
-
+            
             var adminUser = new User
             {
-                Username = "imaya",
-                Email = "imaya@gmail.com",
+                Username = "Admin001",
+                Email = "admin001@gmail.com",
                 Role = "admin"
             };
-            adminUser.PasswordHash = passwordHasher.HashPassword(adminUser, "imaya123");
-
+            adminUser.PasswordHash = passwordHasher.HashPassword(adminUser, "ADMIN001");
+            /*
             var normalUser1 = new User
             {
                 Username = "kavi",
@@ -44,8 +44,8 @@ public static class DataSeeder
                 Role = "user"
             };
             normalUser2.PasswordHash = passwordHasher.HashPassword(normalUser2, "chamo123");
-
-            context.Users.AddRange(adminUser, normalUser1, normalUser2);
+            */
+            context.Users.AddRange(adminUser);
             context.SaveChanges();
         }
     }
